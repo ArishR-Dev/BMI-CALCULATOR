@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Animated Background Orbs for Glassmorphism -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <i class="fas fa-heartbeat"></i>
+          <span>HealthBMI</span>
+        </div>
+        <div class="nav-actions">
+          <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode">🌙</button>
+        </div>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#" class="active" data-page="home"><i class="fas fa-home"></i> <span>Home</span></a></li>
+          <li><a href="#" data-page="charts"><i class="fas fa-bolt"></i> <span>Insights</span></a></li>
+          <li><a href="#" data-page="about"><i class="fas fa-info-circle"></i> <span>About</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- Home Page -->
+      <div id="home-page" class="home-page">
+        <div class="hero glass-panel">
+          <h1>Calculate Your Body Mass Index</h1>
+          <p>A simple way to measure if your weight is healthy for your height</p>
+        </div>
+
+        <div class="app-grid">
+          <div class="calculator-section section-card glass-panel">
+            <h2>BMI Calculator</h2>
+            <form id="bmi-form">
+              <div class="tabs unit-tabs">
+                <button type="button" class="tab-btn active" data-unit="metric">Metric (cm, kg)</button>
+                <button type="button" class="tab-btn" data-unit="imperial">Imperial (in, lbs)</button>
+              </div>
+
+              <div id="metric-inputs" class="input-section">
+                <div class="input-group">
+                  <label for="height-cm">Height (cm)</label>
+                  <input type="number" id="height-cm" placeholder="e.g. 175" min="1" step="0.1">
+                </div>
+                <div class="input-group">
+                  <label for="weight-kg">Weight (kg)</label>
+                  <input type="number" id="weight-kg" placeholder="e.g. 70" min="1" step="0.1">
+                </div>
+              </div>
+
+              <div id="imperial-inputs" class="input-section" style="display: none;">
+                <div class="input-row">
+                  <div class="form-control">
+                    <label for="height-ft">Height (ft)</label>
+                    <input type="number" id="height-ft" placeholder="e.g. 5" min="1">
+                  </div>
+                  <div class="form-control">
+                    <label for="height-in">Height (in)</label>
+                    <input type="number" id="height-in" placeholder="e.g. 9" min="0" max="11">
+                  </div>
+                </div>
+                <div class="input-group">
+                  <label for="weight-lbs">Weight (lbs)</label>
+                  <input type="number" id="weight-lbs" placeholder="e.g. 154" min="1" step="0.1">
+                </div>
+              </div>
+
+              <div class="input-row">
+                <div class="form-control">
+                  <label for="age">Age</label>
+                  <input type="number" id="age" placeholder="Years" min="2" max="120">
+                </div>
+                <div class="form-control">
+                  <label for="gender">Gender</label>
+                  <select id="gender">
+                    <option value="">Select</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="input-row" style="margin-top: 1.5rem;">
+                <div class="form-control" style="flex: 1;">
+                  <label for="activity">Daily Activity Level</label>
+                  <select id="activity" style="width: 100%;">
+                    <option value="1.2">Sedentary (Office job, little exercise)</option>
+                    <option value="1.375">Lightly Active (Light exercise 1-3 days/wk)</option>
+                    <option value="1.55">Moderately Active (Moderate exercise 3-5 days/wk)</option>
+                    <option value="1.725">Very Active (Heavy exercise 6-7 days/wk)</option>
+                    <option value="1.9">Extra Active (Physical job or training 2x/day)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="form-error" class="form-error" style="display: none;"></div>
+            </form>
+          </div>
+
+          <div class="results-section section-card glass-panel">
+            <h2>Your Result</h2>
+            <!-- Empty State -->
+            <div id="empty-result" class="empty-state">
+              <i class="fas fa-weight scale-icon"></i>
+              <p>Enter your height and weight to see your BMI result.</p>
+            </div>
+            
+            <!-- Result Display -->
+            <div id="result-display" style="display: none;">
+              <div class="result-card" id="result-card">
+                <div class="bmi-value-wrapper">
+                  <span id="bmi-value">--</span>
+                </div>
+                <div class="bmi-category" id="bmi-category">--</div>
+                
+                <div class="progress-container">
+                  <div class="progress-labels">
+                    <span>15</span>
+                    <span>18.5</span>
+                    <span>25</span>
+                    <span>30</span>
+                    <span>40</span>
+                  </div>
+                  <div class="bmi-bar">
+                    <div id="bmi-progress" class="bmi-progress"></div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="chart-wrapper">
+                <canvas id="bmi-scale"></canvas>
+              </div>
+
+              <div class="suggestion-box" id="suggestion-box">
+                <h3 id="suggestion-title"><i class="fas fa-lightbulb"></i> Fitness Tips</h3>
+                <p id="suggestion-text">--</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="history-section section-card glass-panel">
+          <div class="history-header">
+            <h2>Recent History</h2>
+            <button id="clear-history" class="btn-secondary">
+              <i class="fas fa-trash"></i> Clear
+            </button>
+          </div>
+          <ul id="history-list" class="history-list">
+            <!-- Items will be injected here -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- Charts Page -->
+      <div id="charts-page" class="charts-page" style="display: none;">
+        <div class="hero glass-panel">
+          <h1>Advanced Health Insights</h1>
+          <p>Deep dive into your custom metrics, goals, and personalized plans</p>
+        </div>
+        
+        <div class="section-card interactive-charts glass-panel">
+          <div class="bmi-scale-container">
+            <h3><i class="fas fa-map-marker-alt"></i> Your BMI Position</h3>
+            <div class="bmi-scale">
+              <div class="scale-bar">
+                <div class="indicator" id="bmi-indicator"></div>
+              </div>
+              <div class="labels">
+                <span>Underweight</span>
+                <span>Normal</span>
+                <span>Overweight</span>
+                <span>Obese</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bmi-cards">
+            <div class="card underweight" data-category="Underweight">Underweight ( < 18.5 )</div>
+            <div class="card normal" data-category="Normal Weight">Normal (18.5 - 24.9)</div>
+            <div class="card overweight" data-category="Overweight">Overweight (25 - 29.9)</div>
+            <div class="card obese" data-category="Obesity">Obese (30+)</div>
+          </div>
+
+          <div class="insights-grid">
+            <div class="insight-card">
+              <h3><i class="fas fa-bullseye"></i> Goal Tracker</h3>
+              <div class="input-group" style="margin-bottom: 10px; display: flex; gap: 10px; align-items: stretch;">
+                 <input type="number" id="target-bmi" placeholder="Target BMI (e.g. 21.5)" step="0.1" style="flex: 1; padding: 10px; font-size: 0.9rem;">
+                 <button id="target-btn" class="btn-secondary" style="margin: 0; padding: 0 15px; border-radius: 8px;">Enter</button>
+              </div>
+              <p id="goal-result" class="highlight-text">Enter Target BMI above to calculate.</p>
+            </div>
+            
+            <div class="insight-card">
+              <h3><i class="fas fa-apple-alt"></i> Daily Calories</h3>
+              <p id="calorie-suggestion" class="highlight-text">Calculate BMI to see suggestions.</p>
+            </div>
+            
+            <div class="insight-card">
+              <h3><i class="fas fa-heartbeat"></i> Health Risk</h3>
+              <div id="risk-indicator" class="risk-badge neutral">Pending</div>
+            </div>
+            
+            <div class="insight-card">
+              <h3><i class="fas fa-dumbbell"></i> Fitness Plan</h3>
+              <p id="fitness-plan" class="highlight-text">Calculate BMI to get a plan.</p>
+            </div>
+
+            <div class="insight-card">
+              <h3><i class="fas fa-weight"></i> Ideal Weight</h3>
+              <p id="ideal-weight" class="highlight-text">Calculate BMI to see range.</p>
+            </div>
+
+            <div class="insight-card">
+              <h3><i class="fas fa-percentage"></i> Body Fat %</h3>
+              <div id="bfp-indicator" class="risk-badge neutral">Pending</div>
+            </div>
+
+            <div class="insight-card" style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px;">
+              <h3><i class="fas fa-utensils"></i> Suggested Daily Macros</h3>
+              <p id="macros-plan" class="highlight-text">Calculate BMI to see macro breakdown.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- About Page -->
+      <div id="about-page" class="about-page" style="display: none;">
+        <div class="hero glass-panel">
+          <h1>About BMI Calculator Pro</h1>
+          <p>Professional implementation of modern health calculations</p>
+        </div>
+        
+        <div class="section-card glass-panel">
+          <div class="about-card">
+            <h2><i class="fas fa-star"></i> BMI Calculator</h2>
+            <p>A responsive web app that calculates BMI using real-time input with a premium glassmorphic interface.</p>
+          </div>
+          
+          <div class="about-section">
+            <h3><i class="fas fa-code"></i> Tech Stack</h3>
+            <ul class="tech-stack">
+              <li>HTML</li>
+              <li>CSS3 (Glassmorphism)</li>
+              <li>Vanilla JavaScript</li>
+              <li>Canvas API</li>
+            </ul>
+          </div>
+          
+          <div class="about-section">
+            <h3><i class="fas fa-th-list"></i> Feature List</h3>
+            <ul class="feature-list">
+              <li><i class="fas fa-check-circle"></i> Live real-time BMI calculations</li>
+              <li><i class="fas fa-check-circle"></i> Smooth animated dark mode engine</li>
+              <li><i class="fas fa-check-circle"></i> LocalStorage history tracking</li>
+              <li><i class="fas fa-check-circle"></i> Interactive data visualizations</li>
+              <li><i class="fas fa-check-circle"></i> App-like mobile experience</li>
+            </ul>
+          </div>
+          
+          <div class="about-section developer">
+            <h3><i class="fas fa-user-astronaut"></i> Developer</h3>
+            <p class="dev-name">Your Name</p>
+            <p class="dev-role">Frontend Application Developer</p>
+          </div>
+          
+          <div class="about-section contact">
+            <h3><i class="fas fa-envelope"></i> Connect</h3>
+            <div class="contact-links">
+              <a href="#" class="btn-github"><i class="fab fa-github"></i> GitHub</a>
+              <a href="#" class="btn-linkedin"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            </div>
+          </div>
+          
+          <div class="about-section version-info">
+            <p><strong>Version:</strong> 2.0 (Glassmorphism Edition)</p>
+            <p><strong>Upcoming:</strong> AI health suggestions, voice input</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
